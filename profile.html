@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas X RPL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Navigation */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #0047AB;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #003580;
+            transform: translateX(-5px);
+        }
+
+        /* I. Bagian Info Kelas */
+        .class-header {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: flex-start;
+        }
+
+        .class-badge {
+            width: 210px;
+            height: 240px;
+            background: #0047AB;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .badge-letter {
+            font-size: 140px;
+            font-weight: bold;
+            color: #000;
+            font-family: 'Georgia', serif;
+        }
+
+        .header-text {
+            flex: 1;
+            padding-top: 10px;
+        }
+
+        .header-text h1 {
+            font-size: 48px;
+            font-weight: normal;
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+            font-family: 'Georgia', serif;
+        }
+
+        .header-text h2 {
+            font-size: 56px;
+            font-weight: normal;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+        }
+
+        .header-text p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #333;
+            text-align: justify;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: normal;
+            margin-bottom: 30px;
+            font-family: 'Georgia', serif;
+        }
+
+        /* II. Galeri Foto */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .photo-item {
+            aspect-ratio: 3/4;
+            background: #d3d3d3;
+            border-radius: 0;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* III. Galeri Video */
+        .video-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .video-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        .video-item {
+            background: #d3d3d3;
+            border-radius: 0;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            text-decoration: none;
+            display: block;
+        }
+
+        .video-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .video-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 0, 0, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .video-play-overlay::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 20px solid white;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            margin-left: 4px;
+        }
+
+        .video-item:hover .video-play-overlay {
+            background: rgba(255, 0, 0, 1);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-large {
+            aspect-ratio: 16/10;
+        }
+
+        .video-small {
+            aspect-ratio: 9/10;
+        }
+
+        .video-small-left {
+            aspect-ratio: 9/10;
+        }
+
+        .video-large-right {
+            aspect-ratio: 16/10;
+        }
+
+        /* IV. Berita & Prestasi */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .news-card {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            background: #f5f5f5;
+            border-color: #0047AB;
+            transform: translateX(5px);
+        }
+
+        .news-thumbnail {
+            width: 140px;
+            height: 140px;
+            background: #d3d3d3;
+            border-radius: 8px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .news-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .news-content {
+            flex: 1;
+        }
+
+        .news-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+        }
+
+        .news-date {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .news-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .btn-more {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 35px;
+            background: #0047AB;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-more:hover {
+            background: #003580;
+            transform: translateY(-2px);
+        }
+
+        /* V. Fasilitas */
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .facility-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .facility-card:hover {
+            border-color: #0047AB;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .facility-image {
+            width: 100%;
+            height: 200px;
+            background: #d3d3d3;
+            overflow: hidden;
+        }
+
+        .facility-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .facility-info {
+            padding: 25px;
+        }
+
+        .facility-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 12px;
+            font-family: 'Georgia', serif;
+        }
+
+        .facility-description {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        /* Detail Page Styles */
+        .detail-page {
+            display: none;
+        }
+
+        .detail-page.active {
+            display: block;
+        }
+
+        .main-page.hidden {
+            display: none;
+        }
+
+        .news-detail-header {
+            margin-bottom: 40px;
+        }
+
+        .news-detail-title {
+            font-size: 48px;
+            font-weight: normal;
+            color: #000;
+            margin-bottom: 15px;
+            font-family: 'Georgia', serif;
+            line-height: 1.3;
+        }
+
+        .news-detail-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .news-detail-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 8px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+        }
+
+        .news-detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .news-detail-content {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #333;
+            text-align: justify;
+            margin-bottom: 40px;
+        }
+
+        .news-detail-content p {
+            margin-bottom: 20px;
+        }
+
+        .news-gallery {
+            margin-bottom: 40px;
+        }
+
+        .news-gallery-title {
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+        }
+
+        .news-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .news-gallery-item {
+            aspect-ratio: 4/3;
+            background: #d3d3d3;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .news-gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .news-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Facility Detail Page */
+        .facility-detail-header {
+            margin-bottom: 40px;
+        }
+
+        .facility-detail-title {
+            font-size: 48px;
+            font-weight: normal;
+            color: #000;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+        }
+
+        .facility-detail-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            border-radius: 8px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+        }
+
+        .facility-detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .facility-detail-content {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #333;
+            text-align: justify;
+            margin-bottom: 40px;
+        }
+
+        .facility-detail-content p {
+            margin-bottom: 20px;
+        }
+
+        .facility-specs {
+            background: #fafafa;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .facility-specs-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+        }
+
+        .facility-specs-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .facility-spec-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .facility-spec-item::before {
+            content: '✓';
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            .class-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .class-badge {
+                width: 180px;
+                height: 200px;
+            }
+
+            .badge-letter {
+                font-size: 110px;
+            }
+
+            .header-text h1 {
+                font-size: 36px;
+            }
+
+            .header-text h2 {
+                font-size: 42px;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .video-grid,
+            .video-row-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .news-card {
+                flex-direction: column;
+            }
+
+            .news-thumbnail {
+                width: 100%;
+                height: 180px;
+            }
+
+            .facility-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-detail-title,
+            .facility-detail-title {
+                font-size: 32px;
+            }
+
+            .news-detail-image,
+            .facility-detail-image {
+                height: 300px;
+            }
+
+            .news-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .facility-specs-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- MAIN PAGE -->
+        <div class="main-page">
+            <!-- I. Bagian Info Kelas -->
+            <div class="class-header">
+                <div class="class-badge">
+                    <div class="badge-letter">X</div>
+                </div>
+                <div class="header-text">
+                    <h1>KELAS</h1>
+                    <h2>10</h2>
+                    <p>Rekayasa Perangkat Lunak (RPL) adalah program keahlian yang fokus pada pengembangan aplikasi dan sistem perangkat lunak. Siswa kelas X RPL akan mempelajari dasar-dasar pemrograman, desain interface, database, dan pengembangan web yang menjadi fondasi untuk menjadi software developer profesional. Program ini dirancang untuk membekali siswa dengan keterampilan coding, problem solving, dan kreativitas dalam menciptakan solusi digital.</p>
+                </div>
+            </div>
+
+            <!-- II. Galeri Foto -->
+            <div class="section">
+                <h2 class="section-title">Photo</h2>
+                <div class="photo-grid">
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=533&fit=crop" alt="Siswa Kelas X belajar kelompok">
+                    </div>
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&h=533&fit=crop" alt="Praktikum coding">
+                    </div>
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=400&h=533&fit=crop" alt="Workshop programming">
+                    </div>
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&h=533&fit=crop" alt="Presentasi project">
+                    </div>
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=400&h=533&fit=crop" alt="Lab komputer">
+                    </div>
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=533&fit=crop" alt="Coding session">
+                    </div>
+                </div>
+            </div>
+
+            <!-- III. Galeri Video -->
+           <section class="container mx-auto px-6 py-12 fade-in">
+        <h2 class="heading-font text-4xl font-bold text-gray-900 mb-8">Video</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Main Video -->
+            <div class="bg-gray-200 rounded-lg overflow-hidden">
+                <div class="relative" style="padding-bottom: 56.25%; height: 0;">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full" 
+                        src="https://www.youtube.com/embed/qz0aGYrrlhU" 
+                        title="HTML CSS Tutorial" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Video 2 -->
+            <div class="bg-gray-200 rounded-lg overflow-hidden">
+                <div class="relative" style="padding-bottom: 56.25%; height: 0;">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full" 
+                        src="https://www.youtube.com/embed/UB1O30fR-EE" 
+                        title="Rakit Komputer Tutorial" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Video 3 -->
+            <div class="bg-gray-200 rounded-lg overflow-hidden">
+                <div class="relative" style="padding-bottom: 56.25%; height: 0;">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full" 
+                        src="https://www.youtube.com/embed/eIrMbAQSU34" 
+                        title="Jaringan Komputer" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Video 4 -->
+            <div class="bg-gray-200 rounded-lg overflow-hidden">
+                <div class="relative" style="padding-bottom: 56.25%; height: 0;">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full" 
+                        src="https://www.youtube.com/embed/OXGznpKZ_sA" 
+                        title="CSS Responsive Design" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+            <!-- IV. Berita & Prestasi -->
+            <div class="section">
+                <h2 class="section-title">Berita & Prestasi Kelas Ini</h2>
+                <div class="news-list">
+                    <div class="news-card" onclick="showNewsDetail(1)">
+                        <div class="news-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=280&h=280&fit=crop" alt="Juara Lomba Desain">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-title">Siswa Kelas X Juara Lomba Desain Logo</div>
+                            <div class="news-date">15 November 2023</div>
+                            <div class="news-summary">Tim siswa kelas X RPL berhasil meraih juara pertama dalam lomba desain logo tingkat provinsi. Karya mereka dipilih dari 50 peserta sekolah lain karena kreativitas dan konsep yang matang...</div>
+                        </div>
+                    </div>
+
+                    <div class="news-card" onclick="showNewsDetail(2)">
+                        <div class="news-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=280&h=280&fit=crop" alt="Workshop Coding">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-title">Workshop Pengenalan Coding untuk Kelas X</div>
+                            <div class="news-date">8 Oktober 2023</div>
+                            <div class="news-summary">Kelas X RPL mengikuti workshop intensif tentang fundamental programming dengan mentor dari industri teknologi terkemuka. Siswa dikenalkan dengan bahasa Python dan JavaScript...</div>
+                        </div>
+                    </div>
+
+                    <div class="news-card" onclick="showNewsDetail(3)">
+                        <div class="news-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=280&h=280&fit=crop" alt="Proyek Aplikasi">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-title">Karya Proyek Akhir Kelas X: Aplikasi Kalkulator</div>
+                            <div class="news-date">20 Desember 2023</div>
+                            <div class="news-summary">Sebagai proyek akhir semester, siswa berhasil membuat aplikasi kalkulator sederhana menggunakan HTML, CSS, dan JavaScript dengan tampilan interface yang user-friendly...</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="btn-more">Lihat Lebih Banyak Berita Kelas</a>
+            </div>
+
+            <!-- V. Fasilitas Pendukung -->
+            <div class="section">
+                <h2 class="section-title">Fasilitas Pendukung Kelas Ini</h2>
+                <div class="facility-grid">
+                    <div class="facility-card" onclick="showFacilityDetail(1)">
+                        <div class="facility-image">
+                            <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=600&h=400&fit=crop" alt="Lab Komputer">
+                        </div>
+                        <div class="facility-info">
+                            <div class="facility-title">Laboratorium Komputer RPL</div>
+                            <div class="facility-description">Tempat praktikum coding dan pengembangan aplikasi. Dilengkapi dengan 40 unit komputer modern dengan spesifikasi tinggi...</div>
+                        </div>
+                    </div>
+
+                    <div class="facility-card" onclick="showFacilityDetail(2)">
+                        <div class="facility-image">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop" alt="Ruang Kelas">
+                        </div>
+                        <div class="facility-info">
+                            <div class="facility-title">Ruang Kelas Multimedia</div>
+                            <div class="facility-description">Dilengkapi proyektor HD, sound system, AC, dan akses internet berkecepatan tinggi. Ruangan yang nyaman dan kondusif...</div>
+                        </div>
+                    </div>
+
+                    <div class="facility-card" onclick="showFacilityDetail(3)">
+                        <div class="facility-image">
+                            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=600&h=400&fit=crop" alt="Perpustakaan">
+                        </div>
+                        <div class="facility-info">
+                            <div class="facility-title">Perpustakaan Sekolah</div>
+                            <div class="facility-description">Sumber referensi buku IT dan fasilitas baca yang nyaman. Koleksi mencakup lebih dari 500 buku pemrograman, desain...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEWS DETAIL PAGE 1 -->
+        <div class="detail-page" id="news-detail-1">
+            <a href="#" class="back-button" onclick="backToMain(event)">← Kembali ke Halaman Kelas</a>
+            
+            <div class="news-detail-header">
+                <h1 class="news-detail-title">Siswa Kelas X Juara Lomba Desain Logo</h1>
+                <div class="news-detail-meta">
+                    <span>📅 15 November 2023</span>
+                    <span>👤 Admin Kelas X RPL</span>
+                    <span>🏷️ Prestasi</span>
+                </div>
+            </div>
+
+            <div class="news-detail-image">
+                <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1200&h=600&fit=crop" alt="Juara Lomba Desain Logo">
+            </div>
+
+            <div class="news-detail-content">
+                <p>Tim siswa kelas X RPL berhasil meraih juara pertama dalam lomba desain logo tingkat provinsi yang diselenggarakan oleh Dinas Pendidikan. Kompetisi yang diikuti oleh 50 sekolah menengah kejuruan se-provinsi ini menjadi ajang pembuktian kemampuan desain grafis siswa-siswa kita.</p>
+
+                <p>Karya yang dihasilkan oleh tim kami dipilih sebagai pemenang karena berhasil menggabungkan elemen visual modern dengan filosofi brand yang kuat. Logo yang dirancang tidak hanya menarik secara visual, tetapi juga mengandung makna mendalam yang merepresentasikan nilai-nilai pendidikan vokasi di era digital.</p>
+
+                <p>Proses pembuatan logo ini memakan waktu sekitar dua minggu, dimulai dari riset, brainstorming konsep, sketsa awal, hingga finalisasi desain menggunakan software Adobe Illustrator. Para siswa menunjukkan dedikasi luar biasa dengan bekerja di luar jam pelajaran untuk menyempurnakan karya mereka.</p>
+
+                <p>Pencapaian ini membuktikan bahwa siswa kelas X RPL tidak hanya unggul dalam bidang coding, tetapi juga memiliki kemampuan kreatif yang mumpuni dalam desain visual. Prestasi ini diharapkan dapat memotivasi siswa lain untuk terus mengembangkan kemampuan mereka di berbagai bidang.</p>
+            </div>
+
+            <div class="news-gallery">
+                <h3 class="news-gallery-title">Galeri Foto Kegiatan</h3>
+                <div class="news-gallery-grid">
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&h=450&fit=crop" alt="Tim pemenang lomba">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&h=450&fit=crop" alt="Proses desain logo">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=450&fit=crop" alt="Diskusi tim">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&h=450&fit=crop" alt="Presentasi karya">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=450&fit=crop" alt="Penyerahan piala">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&h=450&fit=crop" alt="Foto bersama">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEWS DETAIL PAGE 2 -->
+        <div class="detail-page" id="news-detail-2">
+            <a href="#" class="back-button" onclick="backToMain(event)">← Kembali ke Halaman Kelas</a>
+            
+            <div class="news-detail-header">
+                <h1 class="news-detail-title">Workshop Pengenalan Coding untuk Kelas X</h1>
+                <div class="news-detail-meta">
+                    <span>📅 8 Oktober 2023</span>
+                    <span>👤 Admin Kelas X RPL</span>
+                    <span>🏷️ Workshop</span>
+                </div>
+            </div>
+
+            <div class="news-detail-image">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=600&fit=crop" alt="Workshop Coding">
+            </div>
+
+            <div class="news-detail-content">
+                <p>Kelas X RPL mengikuti workshop intensif tentang fundamental programming yang menghadirkan mentor berpengalaman dari perusahaan teknologi terkemuka di Indonesia. Workshop selama dua hari ini dirancang khusus untuk memberikan fondasi yang kuat bagi siswa dalam memahami logika pemrograman.</p>
+
+                <p>Materi workshop mencakup pengenalan bahasa pemrograman Python dan JavaScript, dua bahasa yang paling banyak digunakan di industri saat ini. Siswa tidak hanya belajar teori, tetapi juga langsung praktik membuat program sederhana seperti kalkulator, game tebak angka, dan aplikasi to-do list.</p>
+
+                <p>Para mentor membagikan pengalaman mereka bekerja di industri teknologi dan memberikan tips-tips praktis tentang bagaimana menjadi programmer yang baik. Mereka juga menjelaskan tentang berbagai career path yang bisa diambil di bidang IT, mulai dari web developer, mobile app developer, hingga data scientist.</p>
+
+                <p>Antusiasme siswa sangat tinggi, terbukti dari banyaknya pertanyaan yang diajukan selama sesi tanya jawab. Workshop ini memberikan motivasi tambahan bagi siswa untuk lebih serius mempelajari pemrograman dan mempersiapkan diri untuk karir di bidang teknologi.</p>
+            </div>
+
+            <div class="news-gallery">
+                <h3 class="news-gallery-title">Galeri Foto Workshop</h3>
+                <div class="news-gallery-grid">
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&h=450&fit=crop" alt="Suasana workshop">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&h=450&fit=crop" alt="Mentor menjelaskan">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=450&fit=crop" alt="Siswa praktik coding">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=600&h=450&fit=crop" alt="Coding bersama">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=450&fit=crop" alt="Diskusi kelompok">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=600&h=450&fit=crop" alt="Sesi tanya jawab">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEWS DETAIL PAGE 3 -->
+        <div class="detail-page" id="news-detail-3">
+            <a href="#" class="back-button" onclick="backToMain(event)">← Kembali ke Halaman Kelas</a>
+            
+            <div class="news-detail-header">
+                <h1 class="news-detail-title">Karya Proyek Akhir Kelas X: Aplikasi Kalkulator</h1>
+                <div class="news-detail-meta">
+                    <span>📅 20 Desember 2023</span>
+                    <span>👤 Admin Kelas X RPL</span>
+                    <span>🏷️ Project</span>
+                </div>
+            </div>
+
+            <div class="news-detail-image">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&fit=crop" alt="Aplikasi Kalkulator">
+            </div>
+
+            <div class="news-detail-content">
+                <p>Sebagai culminasi pembelajaran semester pertama, seluruh siswa kelas X RPL berhasil menyelesaikan proyek akhir mereka: membuat aplikasi kalkulator interaktif menggunakan teknologi web. Proyek ini menjadi milestone penting dalam perjalanan belajar siswa menuju pengembangan aplikasi yang lebih kompleks.</p>
+
+                <p>Aplikasi kalkulator yang dibuat tidak hanya mampu melakukan operasi matematika dasar seperti penjumlahan, pengurangan, perkalian, dan pembagian, tetapi juga dilengkapi dengan tampilan interface yang user-friendly dan responsive. Siswa menggunakan HTML untuk struktur, CSS untuk styling, dan JavaScript untuk logika pemrograman.</p>
+
+                <p>Setiap siswa diminta untuk menambahkan fitur kreatif mereka sendiri, sehingga setiap aplikasi kalkulator memiliki karakteristik unik. Ada yang menambahkan theme dark mode, ada yang membuat animasi button, dan ada pula yang menambahkan fitur history perhitungan.</p>
+
+                <p>Proses pengerjaan project ini mengajarkan siswa tentang pentingnya debugging, problem solving, dan testing. Mereka belajar bagaimana mengidentifikasi bug dan memperbaikinya, serta memastikan aplikasi berjalan dengan baik di berbagai browser. Pengalaman ini sangat berharga sebagai bekal untuk mengerjakan project yang lebih besar di masa depan.</p>
+            </div>
+
+            <div class="news-gallery">
+                <h3 class="news-gallery-title">Galeri Hasil Karya Siswa</h3>
+                <div class="news-gallery-grid">
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=450&fit=crop" alt="Interface aplikasi 1">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=450&fit=crop" alt="Interface aplikasi 2">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=450&fit=crop" alt="Demo aplikasi">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=450&fit=crop" alt="Testing aplikasi">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=600&h=450&fit=crop" alt="Presentasi project">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=600&h=450&fit=crop" alt="Hasil final project">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FACILITY DETAIL PAGE 1 -->
+        <div class="detail-page" id="facility-detail-1">
+            <a href="#" class="back-button" onclick="backToMain(event)">← Kembali ke Halaman Kelas</a>
+            
+            <div class="facility-detail-header">
+                <h1 class="facility-detail-title">Laboratorium Komputer RPL</h1>
+            </div>
+
+            <div class="facility-detail-image">
+                <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=1200&h=600&fit=crop" alt="Laboratorium Komputer RPL">
+            </div>
+
+            <div class="facility-detail-content">
+                <p>Laboratorium Komputer RPL merupakan pusat kegiatan praktikum dan pengembangan aplikasi bagi siswa kelas X RPL. Fasilitas ini dirancang khusus untuk mendukung pembelajaran pemrograman dengan lingkungan yang kondusif dan peralatan yang memadai.</p>
+
+                <p>Lab ini dilengkapi dengan 40 unit komputer modern yang memiliki spesifikasi tinggi, mampu menjalankan berbagai software development tools dengan lancar. Setiap komputer sudah terinstall berbagai IDE seperti Visual Studio Code, IntelliJ IDEA, dan software desain seperti Adobe Creative Suite.</p>
+
+                <p>Ruangan ber-AC dengan pencahayaan yang baik membuat siswa nyaman dalam melakukan praktikum yang bisa berlangsung hingga berjam-jam. Tata letak komputer dirancang untuk memudahkan instruktur dalam mengawasi dan membantu siswa selama praktikum berlangsung.</p>
+
+                <p>Koneksi internet fiber optik berkecepatan tinggi memastikan siswa dapat mengakses resource online, melakukan research, dan mengunduh library yang dibutuhkan tanpa hambatan. Lab ini juga dilengkapi dengan proyektor untuk presentasi dan demonstrasi coding.</p>
+            </div>
+
+            <div class="facility-specs">
+                <h3 class="facility-specs-title">Spesifikasi Fasilitas</h3>
+                <div class="facility-specs-list">
+                    <div class="facility-spec-item">40 unit komputer dengan prosesor Intel Core i5 generasi terbaru</div>
+                    <div class="facility-spec-item">RAM 8GB untuk multitasking yang smooth</div>
+                    <div class="facility-spec-item">SSD 256GB untuk performa yang cepat</div>
+                    <div class="facility-spec-item">Monitor LED 21 inch Full HD</div>
+                    <div class="facility-spec-item">Keyboard dan mouse gaming yang responsif</div>
+                    <div class="facility-spec-item">Koneksi internet fiber 100 Mbps</div>
+                    <div class="facility-spec-item">AC central dengan suhu optimal</div>
+                    <div class="facility-spec-item">Proyektor LCD untuk presentasi</div>
+                    <div class="facility-spec-item">Whiteboard digital untuk demonstrasi</div>
+                    <div class="facility-spec-item">Software development tools lengkap</div>
+                </div>
+            </div>
+
+            <div class="news-gallery">
+                <h3 class="news-gallery-title">Galeri Foto Laboratorium</h3>
+                <div class="news-gallery-grid">
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=450&fit=crop" alt="Suasana lab komputer">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=450&fit=crop" alt="Komputer modern">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=450&fit=crop" alt="Praktikum siswa">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&h=450&fit=crop" alt="Area kerja lab">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&h=450&fit=crop" alt="Fasilitas lab">
+                    </div>
+                    <div class="news-gallery-item">
+                        <img src="https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=600&h=450&fit=crop" alt="Ruang praktikum">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FACILITY DETAIL PAGE 2 -->
+        <div class="detail-page" id="facility-detail-2">
+            <a href="#" class="back-button" onclick="backToMain(event)">← Kembali ke Halaman Kelas</a>
+            
+            <div class="facility-detail-header">
+                <h1 class="facility-detail-title">Ruang Kelas Multimedia</h1>
+            </div>
+
+            <div class="facility-detail-image">🖥️</div>
+
+            <div class="facility-detail-content">
+                <p>Ruang Kelas Multimedia adalah ruang pembelajaran teori yang dirancang dengan standar modern untuk mendukung proses belajar mengajar yang efektif. Ruangan ini menjadi tempat utama untuk pembelajaran teori pemrograman, diskusi kelompok, dan presentasi project siswa.</p>
+
+                <p>Kapasitas ruangan yang dapat menampung 36 siswa dengan nyaman dilengkapi dengan meja dan kursi ergonomis yang dapat diatur sesuai kebutuhan pembelajaran. Layout ruangan fleksibel, memungkinkan untuk berbagai konfigurasi tempat duduk mulai dari model klasikal hingga diskusi kelompok.</p>
+
+                <p>Proyektor HD dengan layar besar memastikan semua siswa dapat melihat materi presentasi dengan jelas dari berbagai sudut ruangan. Sound system berkualitas membuat audio dari video pembelajaran atau presentasi terdengar jernih di seluruh ruangan.</p>
+
+                <p>Sistem AC central menjaga suhu ruangan tetap nyaman sepanjang hari, bahkan saat kelas berlangsung seharian penuh. Pencahayaan ruangan yang baik dengan kombinasi cahaya alami dan lampu LED membuat mata tidak cepat lelah saat belajar.</p>
+            </div>
+
+            <div class="facility-specs">
+                <h3 class="facility-specs-title">Spesifikasi Fasilitas</h3>
+                <div class="facility-specs-list">
+                    <div class="facility-spec-item">Kapasitas 36 siswa dengan kursi ergonomis</div>
+                    <div class="facility-spec-item">Proyektor HD 4000 lumens</div>
+                    <div class="facility-spec-item">Layar proyektor motorized 120 inch</div>
+                    <div class="facility-spec-item">Sound system stereo berkualitas</div>
+                    <div class="facility-spec-item">AC central 2 PK dengan remote control</div>
+                    <div class="facility-spec-item">WiFi berkecepatan tinggi untuk semua siswa</div>
+                    <div class="facility-spec-item">Whiteboard besar untuk penjelasan materi</div>
+                    <div class="facility-spec-item">Stop kontak di setiap meja untuk charging laptop</div>
+                    <div class="facility-spec-item">Pencahayaan LED yang terang dan hemat energi</div>
+                    <div class="facility-spec-item">CCTV untuk monitoring keamanan</div>
+                </div>
+            </div>
+
+            <div class="news-gallery">
+                <h3 class="news-gallery-title">Galeri Foto Ruang Kelas</h3>
+                <div class="news-gallery-grid">
+                    <div class="news-gallery-item"></div>
+                    <div class="news-gallery-item"></div>
+                    <div class="news-gallery-item"></div>
+                    <div class="news-gallery-item"></div>
+                    <div class="news-gallery-item"></div>
+                    <div class="news-gallery-item"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FACILITY DETAIL PAGE 3 -->
+        <div class="detail-page" id="facility-detail-3">
+            <a href="#" class="back-button" onclick="backToMain(event)">← Kembali ke Halaman Kelas</a>
+            
+            <div class="facility-detail-header">
+                <h1 class="facility-detail-title">Perpustakaan Sekolah</h1>
+            </div>
+
+            <div class="facility-detail-image">📚</div>
+
+            <div class="facility-detail-content">
+                <p>Perpustakaan Sekolah menjadi sumber pengetahuan utama bagi siswa kelas X RPL untuk memperdalam pemahaman mereka tentang teknologi informasi dan pemrograman. Koleksi buku yang lengkap dan ruangan yang nyaman membuat perpustakaan ini menjadi tempat favorit siswa untuk belajar mandiri.</p>
+
+                <p>Koleksi perpustakaan mencakup lebih dari 500 buku tentang pemrograman, desain grafis, database, networking, dan topik IT lainnya. Buku-buku tersebut mencakup berbagai bahasa pemrograman mulai dari Python, JavaScript, Java, hingga bahasa yang lebih spesifik seperti Kotlin dan Swift.</p>
+
+                <p>Selain buku fisik, perpustakaan juga menyediakan akses ke koleksi e-book dan jurnal digital yang dapat diakses oleh siswa melalui portal online. Hal ini memudahkan siswa untuk mengakses materi pembelajaran kapan saja dan di mana saja.</p>
+
+                <p>Area baca yang luas dengan berbagai pilihan tempat duduk, mulai dari meja belajar individu hingga sofa untuk membaca santai, membuat siswa dapat memilih suasana belajar sesuai dengan preferensi mereka. Ruangan yang tenang dan ber-AC menciptakan lingkungan yang ideal untuk konsentrasi.</p>
+            </div>
+
+            <div class="facility-specs">
+                <h3 class="facility-specs-title">Spesifikasi Fasilitas</h3>
+                <div class="facility-specs-list">
+                    <div class="facility-spec-item">Koleksi 500+ buku IT dan pemrograman</div>
+                    <div class="facility-spec-item">Akses e-book dan jurnal digital online</div>
+                    <div class="facility-spec-item">Area baca dengan 50 tempat duduk</div>
+                    <div class="facility-spec-item">4 komputer untuk pencarian katalog online</div>
+                    <div class="facility-spec-item">WiFi gratis untuk semua pengunjung</div>
+                    <div class="facility-spec-item">AC untuk kenyamanan membaca</div>
+                    <div class="facility-spec-item">Pencahayaan optimal di seluruh area</div>
+                    <div class="facility-spec-item">Sistem peminjaman digital dengan barcode</div>
+                    <div class="facility-spec-item">Area diskusi kelompok terpisah</div>
+                    <div class="facility-spec-item">Koleksi majalah dan jurnal IT terbaru</div>
+                </div>
+            </div>
+
+            <div class="news-gallery">
+                <h3 class="news-gallery-title">Galeri Foto Perpustakaan</h3>
+                <div class="news-gallery-grid">
+                    <div class="news-gallery-item"></div>
+                    <div class="news-gallery-item"></div>
+                    <div class="news-gallery-item"></div>
+                    <div class="news-gallery-item"></div>
+                    <div class="news-gallery-item"></div>
+                    <div class="news-gallery-item"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showNewsDetail(id) {
+            document.querySelector('.main-page').classList.add('hidden');
+            document.getElementById('news-detail-' + id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showFacilityDetail(id) {
+            document.querySelector('.main-page').classList.add('hidden');
+            document.getElementById('facility-detail-' + id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function backToMain(event) {
+            event.preventDefault();
+            document.querySelector('.main-page').classList.remove('hidden');
+            document.querySelectorAll('.detail-page').forEach(page => {
+                page.classList.remove('active');
+            });
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
